@@ -2,8 +2,6 @@
 
 Lab mô phỏng hạ tầng mạng doanh nghiệp nhỏ, dựng trên **EVE-NG** + **VMware Workstation**, phục vụ kỳ thực tập. Mục tiêu: triển khai một hệ thống có phân vùng (VLAN), định tuyến, tường lửa next-gen, dịch vụ hạ tầng Windows, và giám sát an ninh (SIEM).
 
-> ⚠️ Đây là môi trường lab. Mọi mật khẩu trong repo đã được thay bằng placeholder. Không commit mật khẩu, khóa riêng tư, hay file ảnh máy ảo.
-
 ## Kiến trúc
 
 ```
