@@ -50,7 +50,7 @@ Internet
 ├── server/              # Script PowerShell dựng AD/DNS/DHCP/File Server
 ├── scripts/             # Script test (mô phỏng tấn công cho SIEM)
 ├── diagrams/            # Sơ đồ Visio + ảnh topology
-├── docs/                # Tài liệu triển khai chi tiết
+├── docs/                # Tài liệu triển khai chi tiết (PDF)
 └── ip-planning.md       # Bảng quy hoạch IP / VLAN
 ```
 
