@@ -1,0 +1,62 @@
+! =========================================================
+! CSW02 - Core phu cho OSPF (Cisco IOL L3)
+! Mat khau da duoc thay bang placeholder <...>
+! Toan bo duong di hoc qua OSPF (khong co static route).
+! =========================================================
+enable
+configure terminal
+hostname CSW02
+no ip domain-lookup
+ip domain-name lab.local
+enable secret <ENABLE_SECRET>
+username admin privilege 15 secret <ADMIN_SECRET>
+ip routing
+!
+vlan 30
+ name LAB
+exit
+spanning-tree mode rapid-pvst
+!
+! --- Routed link toi CSW01 ---
+interface e0/0
+ description To-CSW01
+ no switchport
+ ip address 10.2.0.2 255.255.255.252
+ no shutdown
+exit
+! --- Cong access cho PC03 ---
+interface e0/1
+ description PC03
+ switchport mode access
+ switchport access vlan 30
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+exit
+interface range e0/2 - 3
+ shutdown
+exit
+!
+! --- SVI gateway VLAN 30 ---
+interface vlan 30
+ ip address 10.12.10.1 255.255.255.248
+ no shutdown
+exit
+!
+! --- OSPF ---
+router ospf 1
+ router-id 10.2.0.2
+ passive-interface default
+ no passive-interface Ethernet0/0
+ network 10.2.0.0 0.0.0.3 area 0
+ network 10.12.10.0 0.0.0.7 area 0
+exit
+!
+crypto key generate rsa general-keys modulus 2048
+ip ssh version 2
+line vty 0 4
+ login local
+ transport input ssh
+exit
+end
+write memory

@@ -1,0 +1,28 @@
+# Máy ảo / ổ đĩa ảo (nặng, có bản quyền)
+*.ova
+*.vmdk
+*.iso
+*.7z
+*.qcow2
+*.vhd
+*.vhdx
+*.vmx
+*.vmx.*
+*.nvram
+
+# Backup thiết bị có thể chứa secret (hash mật khẩu, private key)
+*.conf
+fortigate*.txt.bak
+
+# Capture gói tin
+*.pcap
+*.pcapng
+
+# Rác hệ điều hành
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Tạm
+*.tmp
+~$*
