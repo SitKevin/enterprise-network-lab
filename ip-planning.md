@@ -36,3 +36,5 @@
 | PC01 | NIC | DHCP 10.10.10.2–.6 | 10.10.10.1 | VLAN10 | Office |
 | PC02 | NIC | DHCP 10.11.10.2–.6 | 10.11.10.1 | VLAN20 | Guest |
 | PC03 | NIC | 10.12.10.2/29 (tĩnh) | 10.12.10.1 | VLAN30 | Demo OSPF |
+| KALI01 | eth0 | DHCP (VMware NAT) | 192.168.196.2 | WAN | Máy tấn công từ ngoài (Internet) |
+| KALI01 | eth1 | 10.10.10.3/29 (DHCP relay) | 10.10.10.1 | VLAN10 | Máy tấn công nội bộ (bắc cầu vào Office) |
