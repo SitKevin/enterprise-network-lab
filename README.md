@@ -18,6 +18,7 @@ Internet
 
  [SRV01]  Windows Server 2019 Core — AD DS, DNS, DHCP, File Server (zone SERVER)
  [WAZUH01] Wazuh SIEM (VMware, nhận log từ FW + agent trên SRV01)
+ [KALI]    Máy tấn công (VMware, 2 card: WAN + VLAN Office)
 ```
 
 ## Thành phần & công nghệ
@@ -29,6 +30,7 @@ Internet
 | Truy cập | 2× Cisco IOL L2 (ASW01/02) | Access/trunk, LACP, PortFast, BPDU Guard |
 | Máy chủ | Windows Server 2019 Core | AD DS, DNS, DHCP (+ relay), File Server (phân quyền theo group) |
 | SIEM | Wazuh 4.14 (all-in-one) | Thu log FW (syslog) + agent Windows, phát hiện brute force |
+| Tấn công | Kali Linux (VMware) | nmap (port scan), netexec (brute force SMB) |
 
 ## Tính năng bảo mật chính
 
@@ -39,6 +41,12 @@ Internet
 - **File Server 2 lớp quyền**: Share + NTFS theo group AD.
 - **SIEM**: tương quan sự kiện, phát hiện đăng nhập sai nhiều lần và thay đổi audit policy.
 
+## Tài liệu
+
+- 📄 [Tài liệu triển khai chi tiết](docs/Tai-lieu-trien-khai.pdf) — thiết kế, cấu hình từng thiết bị, kết quả kiểm thử (24 test case) và ảnh minh chứng.
+- 📘 [Walkthrough quy trình thực hiện](docs/Walkthrough-Trien-khai.pdf) — các bước triển khai theo trình tự 8 giai đoạn, kèm ảnh.
+- 📝 [Hướng dẫn kiểm thử tấn công từ Kali](scripts/kali-attack.md) — bắc cầu Kali vào VLAN Office + 3 kịch bản tấn công.
+
 ## Cấu trúc repo
 
 ```
@@ -46,9 +54,9 @@ Internet
 │   ├── switches/        # Cấu hình Cisco (đã xóa mật khẩu)
 │   └── firewall/        # Mô tả thiết kế FortiGate (không kèm backup chứa secret)
 ├── server/              # Script PowerShell dựng AD/DNS/DHCP/File Server
-├── scripts/             # Script test (mô phỏng tấn công cho SIEM)
+├── scripts/             # attack-test.ps1 (mô phỏng local) + kali-attack.md (tấn công thật)
 ├── diagrams/            # Sơ đồ Visio + ảnh topology
-├── docs/                # Tài liệu triển khai chi tiết (PDF)
+├── docs/                # Tài liệu triển khai + walkthrough (PDF)
 └── ip-planning.md       # Bảng quy hoạch IP / VLAN
 ```
 
@@ -69,5 +77,6 @@ Thiết kế đầy đủ (FW nối 2 core, 7 policy, zone SOC) được mô t�
 - [x] Server: AD, DNS, DHCP, File Server
 - [x] OSPF (CSW01 ↔ CSW02)
 - [x] SIEM Wazuh: thu log FW + agent Windows
-- [ ] Kịch bản tấn công từ Kali (đang làm)
-- [ ] Tài liệu triển khai hoàn chỉnh
+- [x] Kịch bản tấn công từ Kali (quét WAN, quét nội bộ, brute force SMB)
+- [x] Tài liệu triển khai + walkthrough
+- [ ] Sơ đồ Visio bản hoàn chỉnh (đang bổ sung vào `diagrams/`)
